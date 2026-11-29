@@ -39,8 +39,9 @@ def build_model(n_classes, augment=True):
             tf.keras.layers.RandomBrightness(0.2),
             tf.keras.layers.RandomContrast(0.1),
         ], name="augmentation")(x)
-    x = tf.keras.layers.Lambda(
-        tf.keras.applications.mobilenet_v2.preprocess_input, name="preprocess")(x)
+    # MobileNetV2 preprocess_input == x / 127.5 - 1. Use Rescaling (serializes
+    # cleanly); a Lambda(preprocess_input) cannot be re-loaded from disk.
+    x = tf.keras.layers.Rescaling(scale=1 / 127.5, offset=-1, name="preprocess")(x)
     base = tf.keras.applications.MobileNetV2(
         input_shape=(224, 224, 3), include_top=False,
         weights="imagenet", pooling="avg",

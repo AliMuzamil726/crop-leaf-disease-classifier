@@ -23,8 +23,8 @@ def load_model():
 
 def predict_image(model, labels, image_path, top=3):
     img = Image.open(image_path).convert("RGB").resize((224, 224))
-    arr = tf.keras.applications.mobilenet_v2.preprocess_input(
-        np.expand_dims(np.array(img, dtype=np.float32), axis=0))
+    # Raw pixels only: the model preprocesses internally (Rescaling layer).
+    arr = np.expand_dims(np.array(img, dtype=np.float32), axis=0)
     probs = model.predict(arr, verbose=0)[0]
     order = np.argsort(probs)[::-1][:top]
     return [

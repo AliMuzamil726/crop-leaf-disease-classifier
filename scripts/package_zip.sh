@@ -20,6 +20,12 @@ cp -r backend frontend ml models scripts "$STAGE/" 2>/dev/null || true
 cp README.md requirements.txt .gitignore "$STAGE/" 2>/dev/null || true
 # Keep only the built frontend, not node_modules / sources are fine to keep;
 # drop caches and stray files.
+# Keep only the production model in the ZIP (the other .keras files are
+# version backups kept locally, not shipped).
+rm -f "$STAGE/models/crop_disease_model_v1.keras" \
+      "$STAGE/models/crop_disease_model_v2.keras" \
+      "$STAGE/models/crop_disease_model_v3.keras" \
+      "$STAGE/models/crop_disease_model_v3_phase1.keras" 2>/dev/null || true
 rm -rf "$STAGE/frontend/node_modules" "$STAGE/ml/__pycache__" \
        "$STAGE/backend/__pycache__" "$STAGE/models"/*.ckpt 2>/dev/null || true
 find "$STAGE" -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true

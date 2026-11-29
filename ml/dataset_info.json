@@ -1,29 +1,93 @@
 {
   "sources": {
     "maize_rice_wheat": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0)",
-    "cotton": "tirtho149/SAGE-sample (Cotton only)"
+    "cotton": "not included (SAGE-sample: 74 imgs / 14 classes, too sparse)"
   },
+  "source": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0)",
+  "full_dataset_images": 12574,
   "num_classes": 12,
-  "max_per_class": 150,
-  "subset_images": 1800,
+  "train_per_class": 600,
+  "val_per_class": 40,
+  "test_per_class": 22,
+  "subset_images": 7795,
   "split_counts": {
-    "train": 1272,
-    "val": 264,
+    "train": 7051,
+    "val": 480,
     "test": 264
   },
   "per_class": {
-    "Maize___Common_Rust": 150,
-    "Maize___Gray_Leaf_Spot_(Cercospora)": 150,
-    "Maize___Healthy": 150,
-    "Maize___Leaf_Spot": 150,
-    "Maize___Maize_Streak_Virus": 150,
-    "Maize___Northern_Leaf_Blight": 150,
-    "Rice___Brown_Spot": 150,
-    "Rice___Healthy": 150,
-    "Rice___Leaf_Blast": 150,
-    "Wheat___Brown_Rust": 150,
-    "Wheat___Healthy": 150,
-    "Wheat___Yellow_Rust": 150
+    "Maize___Common_Rust": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1192
+    },
+    "Maize___Gray_Leaf_Spot_(Cercospora)": {
+      "train": 451,
+      "val": 40,
+      "test": 22,
+      "total_available": 513
+    },
+    "Maize___Healthy": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1162
+    },
+    "Maize___Leaf_Spot": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1261
+    },
+    "Maize___Maize_Streak_Virus": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1004
+    },
+    "Maize___Northern_Leaf_Blight": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 985
+    },
+    "Rice___Brown_Spot": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1210
+    },
+    "Rice___Healthy": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1470
+    },
+    "Rice___Leaf_Blast": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 957
+    },
+    "Wheat___Brown_Rust": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 860
+    },
+    "Wheat___Healthy": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 1080
+    },
+    "Wheat___Yellow_Rust": {
+      "train": 600,
+      "val": 40,
+      "test": 22,
+      "total_available": 880
+    }
   },
   "labels": [
     "Maize___Common_Rust",
@@ -39,7 +103,34 @@
     "Wheat___Healthy",
     "Wheat___Yellow_Rust"
   ],
-  "note": "TFDS plant_village download failed (Mendeley checksum mismatch); not used.",
-  "source": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0) \u2014 cotton pending (SAGE-sample download stalled)",
-  "full_dataset_images": 12574
+  "note": "v3 subset: same held-out val/test as v2, larger train (600/class) for the second 90% attempt.",
+  "model": {
+    "version": "v3",
+    "architecture": "MobileNetV2 (ImageNet) + Dense(256) head, augmentation, fine-tuned top 40 layers; weak-class sample weights 2.0",
+    "test_accuracy": 0.9167,
+    "macro_f1": 0.9157,
+    "phase1_test_accuracy": 0.8788,
+    "phase2_test_accuracy": 0.9167,
+    "best_phase": "phase2",
+    "v2_test_accuracy": 0.8409,
+    "baseline_v1_test_accuracy": 0.8182,
+    "train_images": 7051,
+    "val_images": 480,
+    "test_images": 264,
+    "per_class_f1": {
+      "Maize___Common_Rust": 1.0,
+      "Maize___Gray_Leaf_Spot_(Cercospora)": 0.89,
+      "Maize___Healthy": 1.0,
+      "Maize___Leaf_Spot": 0.89,
+      "Maize___Maize_Streak_Virus": 0.91,
+      "Maize___Northern_Leaf_Blight": 0.88,
+      "Rice___Brown_Spot": 0.84,
+      "Rice___Healthy": 0.84,
+      "Rice___Leaf_Blast": 0.76,
+      "Wheat___Brown_Rust": 0.98,
+      "Wheat___Healthy": 1.0,
+      "Wheat___Yellow_Rust": 1.0
+    },
+    "note": "Same held-out test set as v1/v2 (22/class, byte-identical). 90% target REACHED (91.67%). v3 file loads with plain load_model (Rescaling preprocess inside the model)."
+  }
 }

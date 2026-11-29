@@ -153,8 +153,8 @@ def predict():
 
         img = Image.open(io.BytesIO(request.files["image"].read())).convert("RGB")
         img = img.resize((224, 224))
-        arr = tf.keras.applications.mobilenet_v2.preprocess_input(
-            np.expand_dims(np.array(img, dtype=np.float32), axis=0))
+        # Raw pixels only: the model preprocesses internally (Rescaling layer).
+        arr = np.expand_dims(np.array(img, dtype=np.float32), axis=0)
         probs = MODEL.predict(arr, verbose=0)[0]
         order = np.argsort(probs)[::-1][:3]
         top3 = [{"class": LABELS[i], "confidence": float(probs[i])} for i in order]
