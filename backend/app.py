@@ -1,0 +1,198 @@
+"""Crop leaf disease classifier — Flask backend.
+
+Serves the React dashboard API and (if built) the frontend itself.
+Model: MobileNetV2 transfer learning on PlantVillage (38 classes).
+
+Endpoints:
+  GET  /api/health    -> status, model_loaded, num_classes
+  GET  /api/classes   -> list of the classes (id, name, crop, disease, healthy)
+  GET  /api/stats     -> dataset + model info for the dashboard
+  POST /api/predict   -> multipart "image" -> disease prediction + analysis
+
+Run:
+    python backend/app.py            # http://localhost:5000
+"""
+import io
+import json
+import os
+from pathlib import Path
+
+from flask import Flask, jsonify, request, send_from_directory
+from flask_cors import CORS
+from PIL import Image
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MODELS_DIR = PROJECT_ROOT / "models"
+ML_DIR = PROJECT_ROOT / "ml"
+FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
+
+app = Flask(__name__)
+CORS(app)
+
+LABELS = []
+DATASET_INFO = {}
+MODEL = None
+MODEL_ERROR = None
+
+
+def parse_class(name):
+    """'Tomato___Late_blight' -> crop, disease, healthy flag."""
+    healthy = name.lower().endswith("___healthy")
+    if "___" in name:
+        crop, disease = name.split("___", 1)
+    else:
+        crop, disease = name, name
+    return {
+        "crop": crop.replace("_", " "),
+        "disease": disease.replace("_", " ").strip(),
+        "healthy": healthy,
+    }
+
+
+def load_resources():
+    global LABELS, DATASET_INFO, MODEL, MODEL_ERROR
+    labels_path = ML_DIR / "labels.json"
+    if labels_path.exists():
+        LABELS = json.loads(labels_path.read_text())
+    info_path = ML_DIR / "dataset_info.json"
+    if info_path.exists():
+        DATASET_INFO = json.loads(info_path.read_text())
+    model_path = MODELS_DIR / "crop_disease_model.keras"
+    if model_path.exists():
+        try:
+            import tensorflow as tf
+
+            MODEL = tf.keras.models.load_model(model_path)
+        except Exception as e:  # noqa: BLE001
+            MODEL_ERROR = str(e)
+
+
+def analyse(pred_class, confidence):
+    info = parse_class(pred_class)
+    if info["healthy"]:
+        return {
+            "confidence_level": "High" if confidence >= 0.8 else "Medium" if confidence >= 0.5 else "Low",
+            "severity": "None",
+            "recommendation": (
+                f"The {info['crop']} leaf looks healthy. Keep monitoring weekly and "
+                "maintain normal watering and spacing."
+            ),
+        }
+    if confidence >= 0.8:
+        level, severity = "High", "High"
+    elif confidence >= 0.5:
+        level, severity = "Medium", "Moderate"
+    else:
+        level, severity = "Low", "Uncertain"
+    return {
+        "confidence_level": level,
+        "severity": severity,
+        "recommendation": (
+            f"Likely {info['disease']} on {info['crop']}. Remove affected leaves, "
+            "avoid overhead watering, improve air circulation and check the plant "
+            "again in 2-3 days. For a confirmed diagnosis, consult a local "
+            "agriculture officer — this model was trained on lab-controlled leaf photos."
+        ),
+    }
+
+
+@app.get("/api/health")
+def health():
+    return jsonify({
+        "status": "ok",
+        "model_loaded": MODEL is not None,
+        "model_error": MODEL_ERROR,
+        "num_classes": len(LABELS),
+    })
+
+
+@app.get("/api/classes")
+def classes():
+    out = []
+    for i, name in enumerate(LABELS):
+        info = parse_class(name)
+        out.append({"id": i, "name": name, **info})
+    return jsonify({"classes": out})
+
+
+@app.get("/api/stats")
+def stats():
+    by_crop = {}
+    for name in LABELS:
+        crop = parse_class(name)["crop"]
+        by_crop[crop] = by_crop.get(crop, 0) + 1
+    trained = None
+    if DATASET_INFO:
+        trained = DATASET_INFO.get("subset_images")
+    return jsonify({
+        "dataset": {
+            "total_images": DATASET_INFO.get("full_dataset_images", 0),
+            "classes": len(LABELS),
+            "crops": len(by_crop),
+            "source": DATASET_INFO.get("source", "not prepared yet — run ml/prepare_data.py"),
+        },
+        "model": {
+            "name": "MobileNetV2",
+            "input_size": 224,
+            "trained_images": trained,
+            "loaded": MODEL is not None,
+        },
+        "classes_by_crop": by_crop,
+    })
+
+
+@app.post("/api/predict")
+def predict():
+    if MODEL is None:
+        return jsonify({"error": "Model not loaded yet — train it first (python ml/train.py)."}), 503
+    if "image" not in request.files:
+        return jsonify({"error": "No image uploaded (field 'image')."}), 400
+    try:
+        import numpy as np
+        import tensorflow as tf
+
+        img = Image.open(io.BytesIO(request.files["image"].read())).convert("RGB")
+        img = img.resize((224, 224))
+        arr = tf.keras.applications.mobilenet_v2.preprocess_input(
+            np.expand_dims(np.array(img, dtype=np.float32), axis=0))
+        probs = MODEL.predict(arr, verbose=0)[0]
+        order = np.argsort(probs)[::-1][:3]
+        top3 = [{"class": LABELS[i], "confidence": float(probs[i])} for i in order]
+        best = top3[0]
+        info = parse_class(best["class"])
+        return jsonify({
+            "predicted_class": best["class"],
+            "crop": info["crop"],
+            "disease": info["disease"],
+            "healthy": info["healthy"],
+            "confidence": best["confidence"],
+            "top3": top3,
+            "analysis": analyse(best["class"], best["confidence"]),
+        })
+    except Exception as e:  # noqa: BLE001
+        return jsonify({"error": str(e)}), 500
+
+
+# Serve the built React frontend if present, otherwise a hint page.
+@app.get("/")
+def index():
+    if (FRONTEND_DIST / "index.html").exists():
+        return send_from_directory(FRONTEND_DIST, "index.html")
+    return jsonify({
+        "message": "Crop leaf disease classifier API is running.",
+        "frontend": "Build the React app (cd frontend && npm run build) to serve the dashboard here.",
+        "api": ["/api/health", "/api/classes", "/api/stats", "/api/predict"],
+    })
+
+
+@app.get("/<path:path>")
+def static_files(path):
+    if (FRONTEND_DIST / path).exists():
+        return send_from_directory(FRONTEND_DIST, path)
+    return jsonify({"error": "not found"}), 404
+
+
+if __name__ == "__main__":
+    load_resources()
+    print(f"Labels: {len(LABELS)} | Model loaded: {MODEL is not None} | Error: {MODEL_ERROR}")
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)

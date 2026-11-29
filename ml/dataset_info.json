@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "maize_rice_wheat": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0)",
+    "cotton": "tirtho149/SAGE-sample (Cotton only)"
+  },
+  "num_classes": 12,
+  "max_per_class": 150,
+  "subset_images": 1800,
+  "split_counts": {
+    "train": 1272,
+    "val": 264,
+    "test": 264
+  },
+  "per_class": {
+    "Maize___Common_Rust": 150,
+    "Maize___Gray_Leaf_Spot_(Cercospora)": 150,
+    "Maize___Healthy": 150,
+    "Maize___Leaf_Spot": 150,
+    "Maize___Maize_Streak_Virus": 150,
+    "Maize___Northern_Leaf_Blight": 150,
+    "Rice___Brown_Spot": 150,
+    "Rice___Healthy": 150,
+    "Rice___Leaf_Blast": 150,
+    "Wheat___Brown_Rust": 150,
+    "Wheat___Healthy": 150,
+    "Wheat___Yellow_Rust": 150
+  },
+  "labels": [
+    "Maize___Common_Rust",
+    "Maize___Gray_Leaf_Spot_(Cercospora)",
+    "Maize___Healthy",
+    "Maize___Leaf_Spot",
+    "Maize___Maize_Streak_Virus",
+    "Maize___Northern_Leaf_Blight",
+    "Rice___Brown_Spot",
+    "Rice___Healthy",
+    "Rice___Leaf_Blast",
+    "Wheat___Brown_Rust",
+    "Wheat___Healthy",
+    "Wheat___Yellow_Rust"
+  ],
+  "note": "TFDS plant_village download failed (Mendeley checksum mismatch); not used.",
+  "source": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0) \u2014 cotton pending (SAGE-sample download stalled)",
+  "full_dataset_images": 12574
+}

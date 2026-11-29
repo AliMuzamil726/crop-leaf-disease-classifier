@@ -1,0 +1,168 @@
+{
+  "ipartzix/Crop_Disease_Image_Dataset": {
+    "repo": "ipartzix/Crop_Disease_Image_Dataset",
+    "downloads_last_month": 3368,
+    "likes": 1,
+    "gated": false,
+    "siblings": 22171,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {}
+    }
+  },
+  "ttkqwe123/leaf_disease_detection": {
+    "repo": "ttkqwe123/leaf_disease_detection",
+    "downloads_last_month": 134,
+    "likes": 2,
+    "gated": "auto",
+    "siblings": 1449,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {}
+    }
+  },
+  "tirtho149/SAGE-sample": {
+    "repo": "tirtho149/SAGE-sample",
+    "downloads_last_month": 65,
+    "likes": 0,
+    "gated": false,
+    "siblings": 6,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {
+        "train": 1848
+      }
+    },
+    "features": {
+      "default": "{'image': Image(mode=None, decode=True, id=None), 'crop': Value(dtype='string', id=None), 'disease': Value(dtype='string', id=None), 'filename': Value(dtype='string', id=None)}"
+    }
+  },
+  "mohanty/PlantVillage": {
+    "repo": "mohanty/PlantVillage",
+    "downloads_last_month": 15905,
+    "likes": 25,
+    "gated": false,
+    "siblings": 11,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {
+        "train": 129783,
+        "test": 33133
+      }
+    },
+    "features": {
+      "default": "{'text': Value(dtype='string', id=None)}"
+    }
+  },
+  "Project-AgML/rice_leaf_bacterial_fungal": {
+    "repo": "Project-AgML/rice_leaf_bacterial_fungal",
+    "downloads_last_month": 121,
+    "likes": 0,
+    "gated": false,
+    "siblings": 8,
+    "configs": [
+      "augmented",
+      "raw"
+    ],
+    "splits": {
+      "augmented": {
+        "train": 5188
+      },
+      "raw": {
+        "train": 1701
+      }
+    },
+    "features": {
+      "augmented": "{'image': Image(mode=None, decode=True, id=None), 'label': ClassLabel(names=['Bacterial Leaf Blight', 'Brown Spot', 'Healthy Rice Leaf', 'Leaf Blast', 'Leaf scald', 'Narrow Brown Leaf Spot', 'Rice Hispa', 'Sheath Blight'], id=None)}",
+      "raw": "{'image': Image(mode=None, decode=True, id=None), 'label': ClassLabel(names=['Bacterial Leaf Blight', 'Brown Spot', 'Healthy Rice Leaf', 'Leaf Blast', 'Leaf scald', 'Narrow Brown Leaf Spot', 'Rice Hispa', 'Sheath Blight'], id=None)}"
+    }
+  },
+  "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification": {
+    "repo": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+    "downloads_last_month": 218,
+    "likes": 0,
+    "gated": false,
+    "siblings": 4,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {
+        "train": 1106
+      }
+    },
+    "features": {
+      "default": "{'image': Image(mode=None, decode=True, id=None), 'label': ClassLabel(names=['Brown Spot', 'Browon Spot', 'Leaf Scaled', 'Rice Blast', 'Rice Tungro', 'Rice Turgro', 'Shath Blight', 'Sheath Blight'], id=None), 'background': Value(dtype='string', id=None)}"
+    }
+  },
+  "minhhungg/rice-disease-dataset": {
+    "repo": "minhhungg/rice-disease-dataset",
+    "downloads_last_month": 445,
+    "likes": 3,
+    "gated": false,
+    "siblings": 29,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {
+        "healthy": 1882,
+        "pests": 7142,
+        "diseases": 8859,
+        "nutrition": 1156,
+        "train": 26584,
+        "validation": 5697,
+        "test": 5697
+      }
+    },
+    "features": {
+      "default": "{'image': Image(mode=None, decode=True, id=None), 'label': Value(dtype='string', id=None)}"
+    }
+  },
+  "Saon110/bd-crop-vegetable-plant-disease-dataset": {
+    "repo": "Saon110/bd-crop-vegetable-plant-disease-dataset",
+    "downloads_last_month": 241,
+    "likes": 9,
+    "gated": "auto",
+    "siblings": 15,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {
+        "train": 86467,
+        "valid": 24698,
+        "test": 12423
+      }
+    },
+    "features": {
+      "default": "{'image': Image(mode=None, decode=True, id=None), 'label': Value(dtype='int64', id=None), 'label_name': Value(dtype='string', id=None)}"
+    }
+  },
+  "Rahul5505/Crop_Disease_Images": {
+    "repo": "Rahul5505/Crop_Disease_Images",
+    "downloads_last_month": 174,
+    "likes": 0,
+    "gated": false,
+    "siblings": 993,
+    "configs": [
+      "default"
+    ],
+    "splits": {
+      "default": {
+        "train": 1026
+      }
+    },
+    "features": {
+      "default": "{'image_file': Value(dtype='string', id=None), 'crop': Value(dtype='string', id=None), 'diagnosis': Value(dtype='string', id=None), 'details': Value(dtype='string', id=None), 'country': Value(dtype='string', id=None), 'state': Value(dtype='string', id=None)}"
+    }
+  }
+}

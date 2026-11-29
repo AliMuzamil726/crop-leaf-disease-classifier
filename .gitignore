@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Datasets & models (never push these to GitHub)
+data/
+models/
+*.keras
+*.h5
+*.ckpt
+*.pt
+
+# Secrets / env / local data
+.env
+*.db
+*.sqlite3
+
+# Node / frontend
+frontend/node_modules/
+# NOTE: frontend/dist/ is NOT ignored — it holds the hand-written dashboard source (index.html/styles.css/app.js), not a build output.
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

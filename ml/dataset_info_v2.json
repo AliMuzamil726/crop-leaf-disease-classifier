@@ -1,0 +1,107 @@
+{
+  "sources": {
+    "maize_rice_wheat": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0)",
+    "cotton": "not included (SAGE-sample download stalled; 74 imgs / 14 classes too sparse)"
+  },
+  "source": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0)",
+  "full_dataset_images": 12574,
+  "num_classes": 12,
+  "train_per_class": 400,
+  "val_per_class": 40,
+  "test_per_class": 22,
+  "subset_images": 5544,
+  "split_counts": {
+    "train": 4800,
+    "val": 480,
+    "test": 264
+  },
+  "per_class": {
+    "Maize___Common_Rust": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1192
+    },
+    "Maize___Gray_Leaf_Spot_(Cercospora)": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 513
+    },
+    "Maize___Healthy": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1162
+    },
+    "Maize___Leaf_Spot": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1261
+    },
+    "Maize___Maize_Streak_Virus": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1004
+    },
+    "Maize___Northern_Leaf_Blight": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 985
+    },
+    "Rice___Brown_Spot": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1210
+    },
+    "Rice___Healthy": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1470
+    },
+    "Rice___Leaf_Blast": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 957
+    },
+    "Wheat___Brown_Rust": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 860
+    },
+    "Wheat___Healthy": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 1080
+    },
+    "Wheat___Yellow_Rust": {
+      "train": 400,
+      "val": 40,
+      "test": 22,
+      "total_available": 880
+    }
+  },
+  "labels": [
+    "Maize___Common_Rust",
+    "Maize___Gray_Leaf_Spot_(Cercospora)",
+    "Maize___Healthy",
+    "Maize___Leaf_Spot",
+    "Maize___Maize_Streak_Virus",
+    "Maize___Northern_Leaf_Blight",
+    "Rice___Brown_Spot",
+    "Rice___Healthy",
+    "Rice___Leaf_Blast",
+    "Wheat___Brown_Rust",
+    "Wheat___Healthy",
+    "Wheat___Yellow_Rust"
+  ],
+  "note": "v2 subset: same held-out test set as v1 baseline (22/class, byte-identical), larger train/val for the 90% accuracy push."
+}
