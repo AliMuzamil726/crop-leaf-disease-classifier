@@ -18,6 +18,7 @@ fi
 STAGE="$(mktemp -d)"
 cp -r backend frontend ml models scripts "$STAGE/" 2>/dev/null || true
 cp README.md requirements.txt .gitignore "$STAGE/" 2>/dev/null || true
+cp Dockerfile DEPLOYMENT.md Procfile .dockerignore "$STAGE/" 2>/dev/null || true
 # Keep only the built frontend, not node_modules / sources are fine to keep;
 # drop caches and stray files.
 # Keep only the production model in the ZIP (the other .keras files are

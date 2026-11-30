@@ -1,0 +1,528 @@
+{
+  "model": "v3 (crop_disease_model.keras, 91.7% clean test accuracy)",
+  "date": "2026-11-30",
+  "part_a_synthetic_field_conditions": [
+    {
+      "condition": "clean",
+      "n": 264,
+      "accuracy": 0.9053,
+      "macro_f1": 0.9046,
+      "correct": 239
+    },
+    {
+      "condition": "bright_sunlight",
+      "n": 264,
+      "accuracy": 0.8788,
+      "macro_f1": 0.8765,
+      "correct": 232
+    },
+    {
+      "condition": "shade",
+      "n": 264,
+      "accuracy": 0.8674,
+      "macro_f1": 0.8651,
+      "correct": 229
+    },
+    {
+      "condition": "low_contrast",
+      "n": 264,
+      "accuracy": 0.875,
+      "macro_f1": 0.8716,
+      "correct": 231
+    },
+    {
+      "condition": "motion_blur",
+      "n": 264,
+      "accuracy": 0.75,
+      "macro_f1": 0.7382,
+      "correct": 198
+    },
+    {
+      "condition": "jpeg_phone",
+      "n": 264,
+      "accuracy": 0.8977,
+      "macro_f1": 0.8964,
+      "correct": 237
+    },
+    {
+      "condition": "sensor_noise",
+      "n": 264,
+      "accuracy": 0.5379,
+      "macro_f1": 0.521,
+      "correct": 142
+    },
+    {
+      "condition": "harsh_field",
+      "n": 264,
+      "accuracy": 0.6061,
+      "macro_f1": 0.5671,
+      "correct": 160
+    }
+  ],
+  "part_b_real_field_photos": {
+    "n": 74,
+    "accuracy": 0.0676,
+    "macro_f1": 0.0217,
+    "correct": 5,
+    "per_class": {
+      "Maize___Healthy": {
+        "n": 11,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Maize___Northern_Leaf_Blight": {
+        "n": 4,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Rice___Brown_Spot": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Rice___Healthy": {
+        "n": 17,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Rice___Leaf_Blast": {
+        "n": 6,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "Wheat___Healthy": {
+        "n": 34,
+        "correct": 5,
+        "accuracy": 0.147
+      },
+      "Wheat___Yellow_Rust": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "mistakes": [
+      {
+        "file": "00181.jpg",
+        "true": "Rice___Leaf_Blast",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.698
+      },
+      {
+        "file": "00190.jpg",
+        "true": "Rice___Leaf_Blast",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.364
+      },
+      {
+        "file": "00933.jpg",
+        "true": "Rice___Leaf_Blast",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.368
+      },
+      {
+        "file": "00800.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.737
+      },
+      {
+        "file": "00548.jpg",
+        "true": "Rice___Brown_Spot",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.595
+      },
+      {
+        "file": "00703.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.799
+      },
+      {
+        "file": "00669.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.69
+      },
+      {
+        "file": "00206.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.865
+      },
+      {
+        "file": "00913.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.966
+      },
+      {
+        "file": "00427.jpg",
+        "true": "Wheat___Yellow_Rust",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.652
+      },
+      {
+        "file": "00332.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.969
+      },
+      {
+        "file": "00321.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.738
+      },
+      {
+        "file": "00076.jpg",
+        "true": "Rice___Leaf_Blast",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.368
+      },
+      {
+        "file": "00097.jpg",
+        "true": "Maize___Northern_Leaf_Blight",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.713
+      },
+      {
+        "file": "00201.jpg",
+        "true": "Maize___Northern_Leaf_Blight",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.974
+      },
+      {
+        "file": "00459.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.88
+      },
+      {
+        "file": "00155.jpg",
+        "true": "Rice___Leaf_Blast",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.992
+      },
+      {
+        "file": "00135.jpg",
+        "true": "Maize___Northern_Leaf_Blight",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.697
+      },
+      {
+        "file": "00037.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.667
+      },
+      {
+        "file": "00811.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.704
+      },
+      {
+        "file": "00478.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.776
+      },
+      {
+        "file": "00090.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.349
+      },
+      {
+        "file": "00905.jpg",
+        "true": "Rice___Leaf_Blast",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.966
+      },
+      {
+        "file": "00752.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.522
+      },
+      {
+        "file": "00678.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.771
+      },
+      {
+        "file": "00389.jpg",
+        "true": "Maize___Northern_Leaf_Blight",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.881
+      },
+      {
+        "file": "00962.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.777
+      },
+      {
+        "file": "00983.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.958
+      },
+      {
+        "file": "00528.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.828
+      },
+      {
+        "file": "00479.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.687
+      },
+      {
+        "file": "00160.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.693
+      },
+      {
+        "file": "00925.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.446
+      },
+      {
+        "file": "00756.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.898
+      },
+      {
+        "file": "00955.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.56
+      },
+      {
+        "file": "00651.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.611
+      },
+      {
+        "file": "00948.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.936
+      },
+      {
+        "file": "00699.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.981
+      },
+      {
+        "file": "00043.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.458
+      },
+      {
+        "file": "00157.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.721
+      },
+      {
+        "file": "00110.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.911
+      },
+      {
+        "file": "00431.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.677
+      },
+      {
+        "file": "00138.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.459
+      },
+      {
+        "file": "00718.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.493
+      },
+      {
+        "file": "00607.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.798
+      },
+      {
+        "file": "00753.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.637
+      },
+      {
+        "file": "00188.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.803
+      },
+      {
+        "file": "00516.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.84
+      },
+      {
+        "file": "00102.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.529
+      },
+      {
+        "file": "00577.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.923
+      },
+      {
+        "file": "00361.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.327
+      },
+      {
+        "file": "00072.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.852
+      },
+      {
+        "file": "00889.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.85
+      },
+      {
+        "file": "00809.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.924
+      },
+      {
+        "file": "00391.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.816
+      },
+      {
+        "file": "00005.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.856
+      },
+      {
+        "file": "00328.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Wheat___Healthy",
+        "confidence": 0.536
+      },
+      {
+        "file": "00234.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.633
+      },
+      {
+        "file": "00685.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.856
+      },
+      {
+        "file": "00706.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.582
+      },
+      {
+        "file": "00077.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.79
+      },
+      {
+        "file": "00355.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.804
+      },
+      {
+        "file": "00874.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.942
+      },
+      {
+        "file": "00417.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.913
+      },
+      {
+        "file": "00476.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.937
+      },
+      {
+        "file": "00293.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.624
+      },
+      {
+        "file": "00799.jpg",
+        "true": "Maize___Healthy",
+        "predicted": "Maize___Leaf_Spot",
+        "confidence": 0.644
+      },
+      {
+        "file": "00324.jpg",
+        "true": "Rice___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.898
+      },
+      {
+        "file": "00422.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Maize___Maize_Streak_Virus",
+        "confidence": 0.912
+      },
+      {
+        "file": "00850.jpg",
+        "true": "Wheat___Healthy",
+        "predicted": "Wheat___Brown_Rust",
+        "confidence": 0.809
+      }
+    ],
+    "source": "Rahul5505/Crop_Disease_Images (CC BY 4.0) \u2014 real farmer phone photos"
+  },
+  "notes": [
+    "Part A reuses the same held-out test set as v1/v2/v3 (byte-identical).",
+    "Part B photos are whole-plant field shots with cluttered backgrounds,",
+    "unlike the lab-style training photos \u2014 expect lower accuracy; that is",
+    "the honest out-of-distribution result, not a model bug."
+  ]
+}

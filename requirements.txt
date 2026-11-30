@@ -1,5 +1,6 @@
 flask==3.0.3
 flask-cors==4.0.1
+gunicorn==22.0.0  # production WSGI server (Railway/Render/Docker/VPS)
 tensorflow==2.16.2
 tensorflow-datasets==4.9.6
 importlib_resources  # TFDS 4.9.6 needs this backport on Python 3.12

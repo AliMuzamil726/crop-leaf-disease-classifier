@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/
+.git/
+.github/
+*.zip
+.env
+*.db
+*.sqlite3

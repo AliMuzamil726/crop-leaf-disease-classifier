@@ -1,6 +1,6 @@
 """Crop leaf disease classifier — Flask backend.
 
-Serves the React dashboard API and (if built) the frontend itself.
+Serves the plain-JavaScript dashboard API and the frontend itself.
 Model: MobileNetV2 transfer learning on PlantVillage (38 classes).
 
 Endpoints:
@@ -152,7 +152,11 @@ def predict():
         import tensorflow as tf
 
         img = Image.open(io.BytesIO(request.files["image"].read())).convert("RGB")
-        img = img.resize((224, 224))
+        # BILINEAR resize: must match the TF bilinear resize used when the
+        # model was trained/evaluated. PIL's default (BICUBIC) measured
+        # 87.9% on the held-out test set vs 91.7% via TF; BILINEAR recovers
+        # 90.5% (see ml/field_test.py). Do not change this silently.
+        img = img.resize((224, 224), Image.BILINEAR)
         # Raw pixels only: the model preprocesses internally (Rescaling layer).
         arr = np.expand_dims(np.array(img, dtype=np.float32), axis=0)
         probs = MODEL.predict(arr, verbose=0)[0]
@@ -173,14 +177,14 @@ def predict():
         return jsonify({"error": str(e)}), 500
 
 
-# Serve the built React frontend if present, otherwise a hint page.
+# Serve the plain-JavaScript dashboard if present, otherwise a hint page.
 @app.get("/")
 def index():
     if (FRONTEND_DIST / "index.html").exists():
         return send_from_directory(FRONTEND_DIST, "index.html")
     return jsonify({
         "message": "Crop leaf disease classifier API is running.",
-        "frontend": "Build the React app (cd frontend && npm run build) to serve the dashboard here.",
+        "frontend": "The dashboard lives in frontend/dist/ (plain HTML/CSS/JS).",
         "api": ["/api/health", "/api/classes", "/api/stats", "/api/predict"],
     })
 
@@ -192,7 +196,12 @@ def static_files(path):
     return jsonify({"error": "not found"}), 404
 
 
+# Load the model at import time so WSGI servers (gunicorn, Railway,
+# Render) serve predictions too — not only `python backend/app.py`.
+# (Previously load_resources() ran only under __main__, so under gunicorn
+# MODEL stayed None and /api/predict returned 503.)
+load_resources()
+
 if __name__ == "__main__":
-    load_resources()
     print(f"Labels: {len(LABELS)} | Model loaded: {MODEL is not None} | Error: {MODEL_ERROR}")
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
