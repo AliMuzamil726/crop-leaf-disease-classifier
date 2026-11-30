@@ -1,0 +1,140 @@
+{
+  "sources": {
+    "maize_rice_wheat": "ipartzix/Crop_Disease_Image_Dataset (CC BY 4.0)",
+    "cotton": "Project-AgML/cotton_leaf_disease_classification, raw config (CC-BY-NC-4.0), 1,373 images, 5 classes"
+  },
+  "num_classes": 17,
+  "train_per_class": "800 (ipartzix) / rest (cotton)",
+  "val_per_class": "40 (ipartzix) / 20 (cotton)",
+  "test_per_class": 22,
+  "subset_images": 11366,
+  "split_counts": {
+    "train": 10412,
+    "val": 580,
+    "test": 374
+  },
+  "per_class": {
+    "Maize___Common_Rust": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1192
+    },
+    "Maize___Gray_Leaf_Spot_(Cercospora)": {
+      "train": 451,
+      "val": 40,
+      "test": 22,
+      "total_available": 513
+    },
+    "Maize___Healthy": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1162
+    },
+    "Maize___Leaf_Spot": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1261
+    },
+    "Maize___Maize_Streak_Virus": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1004
+    },
+    "Maize___Northern_Leaf_Blight": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 985
+    },
+    "Rice___Brown_Spot": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1210
+    },
+    "Rice___Healthy": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1470
+    },
+    "Rice___Leaf_Blast": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 957
+    },
+    "Wheat___Brown_Rust": {
+      "train": 798,
+      "val": 40,
+      "test": 22,
+      "total_available": 860
+    },
+    "Wheat___Healthy": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 1080
+    },
+    "Wheat___Yellow_Rust": {
+      "train": 800,
+      "val": 40,
+      "test": 22,
+      "total_available": 880
+    },
+    "Cotton___Alternaria_Leaf": {
+      "train": 131,
+      "val": 20,
+      "test": 22,
+      "total_available": 173
+    },
+    "Cotton___Bacterial_Blight": {
+      "train": 176,
+      "val": 20,
+      "test": 22,
+      "total_available": 218
+    },
+    "Cotton___Fusarium_Wilt": {
+      "train": 295,
+      "val": 20,
+      "test": 22,
+      "total_available": 337
+    },
+    "Cotton___Healthy_Leaf": {
+      "train": 291,
+      "val": 20,
+      "test": 22,
+      "total_available": 333
+    },
+    "Cotton___Verticillium_Wilt": {
+      "train": 270,
+      "val": 20,
+      "test": 22,
+      "total_available": 312
+    }
+  },
+  "labels": [
+    "Cotton___Alternaria_Leaf",
+    "Cotton___Bacterial_Blight",
+    "Cotton___Fusarium_Wilt",
+    "Cotton___Healthy_Leaf",
+    "Cotton___Verticillium_Wilt",
+    "Maize___Common_Rust",
+    "Maize___Gray_Leaf_Spot_(Cercospora)",
+    "Maize___Healthy",
+    "Maize___Leaf_Spot",
+    "Maize___Maize_Streak_Virus",
+    "Maize___Northern_Leaf_Blight",
+    "Rice___Brown_Spot",
+    "Rice___Healthy",
+    "Rice___Leaf_Blast",
+    "Wheat___Brown_Rust",
+    "Wheat___Healthy",
+    "Wheat___Yellow_Rust"
+  ],
+  "note": "v4-cotton subset: 17 classes. 12-class val/test byte-identical to v4."
+}

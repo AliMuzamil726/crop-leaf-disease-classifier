@@ -1,0 +1,87 @@
+{
+  "Maize___Common_Rust": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 22.0
+  },
+  "Maize___Gray_Leaf_Spot_(Cercospora)": {
+    "precision": 0.8333333333333334,
+    "recall": 0.6818181818181818,
+    "f1-score": 0.75,
+    "support": 22.0
+  },
+  "Maize___Healthy": {
+    "precision": 1.0,
+    "recall": 0.8636363636363636,
+    "f1-score": 0.926829268292683,
+    "support": 22.0
+  },
+  "Maize___Leaf_Spot": {
+    "precision": 0.7037037037037037,
+    "recall": 0.8636363636363636,
+    "f1-score": 0.7755102040816326,
+    "support": 22.0
+  },
+  "Maize___Maize_Streak_Virus": {
+    "precision": 0.7037037037037037,
+    "recall": 0.8636363636363636,
+    "f1-score": 0.7755102040816326,
+    "support": 22.0
+  },
+  "Maize___Northern_Leaf_Blight": {
+    "precision": 0.8,
+    "recall": 0.7272727272727273,
+    "f1-score": 0.7619047619047619,
+    "support": 22.0
+  },
+  "Rice___Brown_Spot": {
+    "precision": 0.4444444444444444,
+    "recall": 0.9090909090909091,
+    "f1-score": 0.5970149253731343,
+    "support": 22.0
+  },
+  "Rice___Healthy": {
+    "precision": 0.65,
+    "recall": 0.5909090909090909,
+    "f1-score": 0.6190476190476191,
+    "support": 22.0
+  },
+  "Rice___Leaf_Blast": {
+    "precision": 1.0,
+    "recall": 0.045454545454545456,
+    "f1-score": 0.08695652173913043,
+    "support": 22.0
+  },
+  "Wheat___Brown_Rust": {
+    "precision": 1.0,
+    "recall": 0.9545454545454546,
+    "f1-score": 0.9767441860465116,
+    "support": 22.0
+  },
+  "Wheat___Healthy": {
+    "precision": 0.88,
+    "recall": 1.0,
+    "f1-score": 0.9361702127659575,
+    "support": 22.0
+  },
+  "Wheat___Yellow_Rust": {
+    "precision": 1.0,
+    "recall": 0.8636363636363636,
+    "f1-score": 0.926829268292683,
+    "support": 22.0
+  },
+  "accuracy": 0.7803030303030303,
+  "macro avg": {
+    "precision": 0.8345987654320989,
+    "recall": 0.7803030303030303,
+    "f1-score": 0.7610430976354791,
+    "support": 264.0
+  },
+  "weighted avg": {
+    "precision": 0.8345987654320988,
+    "recall": 0.7803030303030303,
+    "f1-score": 0.7610430976354787,
+    "support": 264.0
+  }
+}

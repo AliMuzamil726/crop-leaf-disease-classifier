@@ -1,0 +1,19 @@
+{
+  "source": "Project-AgML/cotton_leaf_disease_classification (CC-BY-NC-4.0), raw config",
+  "num_images": 1373,
+  "per_class": {
+    "Cotton___Alternaria_Leaf": 173,
+    "Cotton___Bacterial_Blight": 218,
+    "Cotton___Fusarium_Wilt": 337,
+    "Cotton___Healthy_Leaf": 333,
+    "Cotton___Verticillium_Wilt": 312
+  },
+  "labels": [
+    "Cotton___Alternaria_Leaf",
+    "Cotton___Bacterial_Blight",
+    "Cotton___Fusarium_Wilt",
+    "Cotton___Healthy_Leaf",
+    "Cotton___Verticillium_Wilt"
+  ],
+  "note": "Augmented config (4,963 imgs) NOT used \u2014 augmented copies of the same raw images."
+}
