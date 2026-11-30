@@ -115,6 +115,19 @@ Check `/api/health` after deploy: `"model_loaded": true`.
 | `/api/classes` | GET | The 12 classes (crop, disease, healthy?) |
 | `/api/stats` | GET | Dataset + model stats for the dashboard |
 | `/api/predict` | POST | Multipart field `image` → disease, confidence, top-3, analysis |
+| `/api/history?limit=50` | GET | Recent predictions saved in the local database |
+
+## Database (local SQLite for now)
+
+Local SQL database: `database/crop_leaf.db` (SQLite), schema in
+`database/schema.sql`. The backend creates it on startup if missing.
+Every `/api/predict` call saves one row in `predictions`
+(image, predicted class, crop, disease, confidence, time).
+`classes` holds the 12 classes; `feedback` holds user corrections
+of a prediction (for future retraining). See `/api/history` and the
+`predictions_saved` count in `/api/stats`.
+Later this will be replaced by Supabase (online) with the same
+tables — the app code will switch to the Supabase API, the data stays.
 
 ## Project layout
 

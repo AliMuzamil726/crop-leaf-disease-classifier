@@ -15,6 +15,7 @@ Run:
 import io
 import json
 import os
+import sqlite3
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
@@ -25,6 +26,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = PROJECT_ROOT / "models"
 ML_DIR = PROJECT_ROOT / "ml"
 FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
+# Local SQLite database (database/crop_leaf.db, schema in database/schema.sql).
+# Later this will be replaced by Supabase (online) with the same tables.
+DB_PATH = PROJECT_ROOT / "database" / "crop_leaf.db"
 
 app = Flask(__name__)
 CORS(app)
@@ -96,6 +100,80 @@ def analyse(pred_class, confidence):
     }
 
 
+def init_db():
+    """Create the local SQLite database + tables if missing, seed classes."""
+    try:
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        con = sqlite3.connect(DB_PATH)
+        schema = PROJECT_ROOT / "database" / "schema.sql"
+        if schema.exists():
+            con.executescript(schema.read_text())
+        else:
+            con.execute(
+                "CREATE TABLE IF NOT EXISTS predictions ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, image_name TEXT, "
+                "predicted_class TEXT NOT NULL, crop TEXT NOT NULL, "
+                "disease TEXT NOT NULL, confidence REAL NOT NULL, "
+                "top3_json TEXT, "
+                "created_at TEXT NOT NULL DEFAULT (datetime('now')))"
+            )
+        if con.execute("SELECT COUNT(*) FROM classes").fetchone()[0] == 0:
+            for i, name in enumerate(LABELS):
+                info = parse_class(name)
+                con.execute(
+                    "INSERT INTO classes (id, name, crop, disease, healthy) "
+                    "VALUES (?,?,?,?,?)",
+                    (i, name, info["crop"], info["disease"],
+                     1 if info["healthy"] else 0),
+                )
+        con.commit()
+        con.close()
+    except Exception:
+        # The API must keep working even if the local DB is unavailable.
+        pass
+
+
+def log_prediction(image_name, best, info, top3):
+    """Save one prediction row. Returns the row id, or None on failure."""
+    try:
+        con = sqlite3.connect(DB_PATH)
+        cur = con.execute(
+            "INSERT INTO predictions "
+            "(image_name, predicted_class, crop, disease, confidence, top3_json) "
+            "VALUES (?,?,?,?,?,?)",
+            (image_name, best["class"], info["crop"], info["disease"],
+             best["confidence"], json.dumps(top3)),
+        )
+        con.commit()
+        row_id = cur.lastrowid
+        con.close()
+        return row_id
+    except Exception:
+        return None
+
+
+def predictions_count():
+    try:
+        con = sqlite3.connect(DB_PATH)
+        n = con.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
+        con.close()
+        return n
+    except Exception:
+        return 0
+
+
+def recent_predictions(limit=50):
+    con = sqlite3.connect(DB_PATH)
+    con.row_factory = sqlite3.Row
+    rows = con.execute(
+        "SELECT id, image_name, predicted_class, crop, disease, confidence, "
+        "created_at FROM predictions ORDER BY id DESC LIMIT ?",
+        (limit,),
+    ).fetchall()
+    con.close()
+    return [dict(r) for r in rows]
+
+
 @app.get("/api/health")
 def health():
     return jsonify({
@@ -137,6 +215,11 @@ def stats():
             "trained_images": trained,
             "loaded": MODEL is not None,
         },
+        "database": {
+            "type": "SQLite (local)",
+            "file": "database/crop_leaf.db",
+            "predictions_saved": predictions_count(),
+        },
         "classes_by_crop": by_crop,
     })
 
@@ -164,7 +247,10 @@ def predict():
         top3 = [{"class": LABELS[i], "confidence": float(probs[i])} for i in order]
         best = top3[0]
         info = parse_class(best["class"])
+        image_name = request.files["image"].filename or None
+        row_id = log_prediction(image_name, best, info, top3)
         return jsonify({
+            "prediction_id": row_id,
             "predicted_class": best["class"],
             "crop": info["crop"],
             "disease": info["disease"],
@@ -173,6 +259,18 @@ def predict():
             "top3": top3,
             "analysis": analyse(best["class"], best["confidence"]),
         })
+    except Exception as e:  # noqa: BLE001
+        return jsonify({"error": str(e)}), 500
+
+
+@app.get("/api/history")
+def history():
+    try:
+        limit = max(1, min(int(request.args.get("limit", 50)), 200))
+    except ValueError:
+        limit = 50
+    try:
+        return jsonify({"predictions": recent_predictions(limit)})
     except Exception as e:  # noqa: BLE001
         return jsonify({"error": str(e)}), 500
 
@@ -201,6 +299,7 @@ def static_files(path):
 # (Previously load_resources() ran only under __main__, so under gunicorn
 # MODEL stayed None and /api/predict returned 503.)
 load_resources()
+init_db()
 
 if __name__ == "__main__":
     print(f"Labels: {len(LABELS)} | Model loaded: {MODEL is not None} | Error: {MODEL_ERROR}")
