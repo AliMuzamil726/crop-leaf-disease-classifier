@@ -20,6 +20,9 @@ Built for Pakistani agriculture: cotton, rice, wheat and maize.
 | v1 (baseline, 29 Nov 2026) | 1,272 | 81.8% | 0.81 |
 | v2 (29 Nov 2026) | 4,800 | 84.1% | 0.84 |
 | **v3 (current, 30 Nov 2026)** | **7,051** | **91.7%** | **0.92** |
+| v4 (30 Nov 2026) | 9,249 | 78.0% | 0.76 |
+| v4b — v4 without noise (30 Nov 2026) | 9,249 | 90.2% | 0.90 |
+| v4-cotton — 17 classes incl. cotton (30 Nov 2026) | 10,412 | 90.1% | 0.90 |
 
 v3 adds: 600 images/class (same test set as v1/v2, byte-identical),
 sample weights ×2 for the weak classes, and evaluation of both the
@@ -28,6 +31,21 @@ Weakest class in v3: Rice Leaf Blast F1 0.76 (recall 0.64). Everything
 else is ≥0.84. The ≥90% target is reached. See `ml/train_v3.py` and
 `ml/training_history_v3.json`. Older models are kept in `models/` as
 `crop_disease_model_v1.keras` / `_v2.keras`.
+
+**v4 experiments (30 Nov 2026) — v3 stays production.** v4 added more
+data (800/class) and a GaussianNoise layer to fight sensor noise, but
+it REGRESSED to 78.0% — Rice Leaf Blast collapsed to F1 0.09. The
+ablation v4b (same recipe, noise off) recovered to 90.2% (Rice Leaf
+Blast F1 0.78), proving the noise layer was the problem — but still
+below v3, so no swap. v4-cotton (17 classes, cotton from Project-AgML)
+scored 90.1% overall and **92.7% on the 5 cotton classes** (Alternaria
+0.89, Bacterial Blight 0.90, Fusarium Wilt 0.93, Healthy 1.00,
+Verticillium 0.91), but the original 12 classes dropped to 89.0%, so
+cotton is not in the production model yet. See `ml/train_v4.py`
+(the `--noise 0` flag and `--tag v4_cotton` variant) and
+`ml/resume_v4b_phase2.py` / `ml/resume_v4_cotton_phase2.py` — both
+runs were interrupted by VM reboots and resumed exactly from their
+phase-1 checkpoints.
 
 **Serving path vs training pipeline:** the 91.7% above is measured
 through TensorFlow's image pipeline. The dashboard path (PIL resize)
@@ -70,8 +88,11 @@ brown spot, Wheat yellow rust). The full class list is in
 `ml/labels.json`. **Cotton is pending:** its only ungated dataset
 (`tirtho149/SAGE-sample`, downloaded via curl) has just 74 images
 across 14 classes (~5/class) — too few to train or evaluate — so
-cotton is NOT in the v3 model. A bigger cotton dataset is still needed
-before cotton can be added; the model + backend are generic across
+cotton is NOT in the v3 model. A bigger cotton dataset is now proven
+usable: Project-AgML (1,373 images, 5 classes, CC-BY-NC-4.0) — the
+17-class v4-cotton run scored 92.7% on cotton classes (see Results
+above), but it is not in the production model yet because the original
+12 classes dropped to 89.0%. The model + backend are generic across
 `ml/labels.json`, so retraining is just rerun prepare + train.
 
 ## Quick start
