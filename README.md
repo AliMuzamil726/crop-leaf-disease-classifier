@@ -80,6 +80,32 @@ dashboard; field-photo robustness needs field training data before
 the model can be trusted in the field. That is the next improvement
 step, not a hidden limitation.
 
+**Field-training experiments v5 / v5b / v6 (30 Nov 2026) — v3 stays
+production.** Three fine-tunes from v3 on real field photos (12,605
+free field images: PlantDoc corn, Maize foliar diseases, AgML rice,
+Zenodo wheat; v6 added 4,467 Paddy Doctor rice field photos), all
+measured on the same 264-image lab test set and the same 74 real
+field photos:
+
+| Model | Field training data | Lab test | Real field photos (74) |
+| --- | --- | --- | --- |
+| v5 (30 Nov 2026) | 4,990 field + 4,800 lab anchor | 89.4% | 24.3% (18/74) |
+| v5b (30 Nov 2026) | v5 + wide-shot augmentation, full lab anchor | 87.5% | 27.0% (20/74) |
+| v6 (30 Nov 2026) | v5b + Paddy Doctor rice field photos | 87.5% | 20.3% (15/74) |
+
+Field accuracy improved from v3's 6.8% to at best 27.0% — far from
+the 90% field target — and every variant dropped lab accuracy below
+v3's 91.7%, so none was swapped in. Rice Leaf Blast on field photos
+went 0/6 (v3) → 6/6 (v5b and v6), but healthy whole-plant photos
+still fail (Wheat Healthy 4/34, Maize Healthy 0/11 in v5b). Adding
+more rice field photos (v6) made it worse — the extra whole-plant
+rice data biased the model further toward rice. Conclusion: the 90%
+field target needs whole-plant healthy wheat/maize field photos,
+which no free source has. Field training is on hold until real crop
+datasets are provided; lab finalize (v3, 91.7%) was decided 1 Dec
+2026. Full numbers in `models/field_test_report_v5.json`, `_v5b.json`
+and `_v6.json`.
+
 ## What it detects
 
 12 classes across 3 crops — Maize (6), Rice (3) and Wheat (3) — each
