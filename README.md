@@ -161,8 +161,8 @@ Check `/api/health` after deploy: `"model_loaded": true`.
 | `/api/health` | GET | Status, model loaded?, number of classes |
 | `/api/classes` | GET | The 12 classes (crop, disease, healthy?) |
 | `/api/stats` | GET | Dataset + model stats for the dashboard |
-| `/api/predict` | POST | Multipart field `image` → disease, confidence, top-3, analysis |
-| `/api/history?limit=50` | GET | Recent predictions saved in the local database |
+| `/api/predict` | POST | Multipart field `image` → `prediction_id`, disease, confidence, top-3, analysis |
+| `/api/history?limit=50` | GET | Recent predictions saved in the local database (`limit` is capped at 200) |
 
 ## Database (local SQLite for now)
 
