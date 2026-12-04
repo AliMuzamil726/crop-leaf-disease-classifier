@@ -15,22 +15,37 @@ if [ ! -f frontend/dist/index.html ]; then
   exit 1
 fi
 
-STAGE="$(mktemp -d)"
-cp -r backend frontend ml models scripts "$STAGE/" 2>/dev/null || true
-cp README.md requirements.txt .gitignore "$STAGE/" 2>/dev/null || true
-cp Dockerfile DEPLOYMENT.md Procfile .dockerignore "$STAGE/" 2>/dev/null || true
-# Keep only the built frontend, not node_modules / sources are fine to keep;
-# drop caches and stray files.
-# Keep only the production model in the ZIP (the other .keras files are
-# version backups kept locally, not shipped).
-rm -f "$STAGE/models/crop_disease_model_v1.keras" \
-      "$STAGE/models/crop_disease_model_v2.keras" \
-      "$STAGE/models/crop_disease_model_v3.keras" \
-      "$STAGE/models/crop_disease_model_v3_phase1.keras" 2>/dev/null || true
-rm -rf "$STAGE/frontend/node_modules" "$STAGE/ml/__pycache__" \
-       "$STAGE/backend/__pycache__" "$STAGE/models"/*.ckpt 2>/dev/null || true
-find "$STAGE" -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
+# Stage inside the project folder, NOT /tmp: /tmp is a small tmpfs and
+# copying every model variant/checkpoint there filled it, silently
+# truncating later files (requirements.txt shipped empty on 1 Dec).
+# Exclude non-production .keras files and checkpoint dirs during the
+# copy instead of deleting them afterwards, and never swallow copy
+# errors — a failed copy must fail the build.
+STAGE="$(mktemp -d "$ROOT/.zip-stage.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
+rsync -a --exclude='__pycache__' --exclude='node_modules' \
+      backend frontend ml scripts "$STAGE/"
+mkdir -p "$STAGE/models"
+rsync -a --exclude='*.keras' --exclude='*_checkpoints' \
+      --exclude='*.ckpt' --exclude='*.log' models/ "$STAGE/models/"
+cp models/crop_disease_model.keras "$STAGE/models/"
+mkdir -p "$STAGE/database"
+cp database/schema.sql "$STAGE/database/"
+cp README.md requirements.txt requirements-training.txt \
+   requirements-deploy.txt .gitignore "$STAGE/"
+cp Dockerfile DEPLOYMENT.md Procfile .dockerignore "$STAGE/"
+
+# Fail loudly if any critical file is empty in the staging area.
+for f in requirements.txt requirements-training.txt \
+         requirements-deploy.txt README.md backend/app.py \
+         frontend/dist/index.html frontend/dist/app.js \
+         frontend/dist/styles.css ml/labels.json database/schema.sql \
+         models/crop_disease_model.keras; do
+  if [ ! -s "$STAGE/$f" ]; then
+    echo "ERROR: $f is missing or empty in staging — not building ZIP." >&2
+    exit 1
+  fi
+done
 
 (cd "$STAGE" && zip -qr "$ZIP" .)
-rm -rf "$STAGE"
 echo "ZIP ready: $ZIP ($(du -h "$ZIP" | cut -f1))"
