@@ -1,14 +1,8 @@
+# Runtime dependencies for the dashboard/API only.
+# Training and dataset packages live in requirements-training.txt.
 flask==3.0.3
 flask-cors==4.0.1
-gunicorn==22.0.0  # production WSGI server (Railway/Render/Docker/VPS)
 tensorflow==2.16.2
-tensorflow-datasets==4.9.6
-importlib_resources  # TFDS 4.9.6 needs this backport on Python 3.12
-protobuf==6.31.1  # TFDS 4.9.6's tensorflow-metadata protos need protobuf 6.x (TF warns but works)
-pyarrow==14.0.2  # newer pyarrow needs NumPy 2; TF 2.16 needs NumPy 1.x
-datasets==2.21.0  # Hugging Face datasets (ipartzix + SAGE-sample)
-huggingface_hub==2.5.0
-pandas==2.2.2
+keras==3.15.1
 numpy==1.26.4
 pillow==10.2.0
-scikit-learn==1.5.1

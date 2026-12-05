@@ -1,0 +1,4 @@
+# Linux deployment dependencies (Railway, Render, Docker, VPS).
+# Gunicorn is not needed for local Windows use.
+-r requirements.txt
+gunicorn==22.0.0

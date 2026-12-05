@@ -121,30 +121,43 @@ above), but it is not in the production model yet because the original
 12 classes dropped to 89.0%. The model + backend are generic across
 `ml/labels.json`, so retraining is just rerun prepare + train.
 
-## Quick start
+## Quick start (dashboard)
+
+Use Python 3.11 or 3.12. The trained model is already included in the
+ZIP, so training packages are not needed just to run the dashboard.
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python backend/app.py
+```
+
+Linux/macOS:
 
 ```bash
-# 1. Python environment
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-
-# 2. Download the dataset (PlantVillage via TFDS, ~828 MB) and build the
-#    capped training subset (max 200 images per class)
-python ml/prepare_data.py
-
-# 3. Train the model (MobileNetV2, frozen base, 224x224)
-python ml/train.py --epochs 5
-
-# 4. Start the backend (serves the API + the dashboard)
 python backend/app.py
-# -> http://localhost:5000 (dashboard + API in one place)
+```
 
-# 5. Frontend is plain HTML/CSS/JS in frontend/dist/ — no build step,
-#    no npm. Open http://localhost:5000 and use it. For development you
-#    can also serve it standalone:
-#    python -m http.server 8000 --directory frontend/dist
-#    (the app calls relative /api paths, so use the Flask server for
-#    predictions.)
+Open http://localhost:5000. The frontend is plain HTML/CSS/JS in
+`frontend/dist/` — no build step and no npm.
+
+## Retraining (optional)
+
+Install the separate training dependencies, then prepare data and train:
+
+```bash
+pip install -r requirements-training.txt
+python ml/prepare_data.py
+python ml/train.py --epochs 5
+```
 
 ## Deployment
 
@@ -198,7 +211,9 @@ crop-leaf-disease-classifier/
 │   ├── package_zip.sh      # builds the deliverable ZIP (model + dashboard)
 │   ├── verify_datasets.py  # checks HF dataset availability (metadata only)
 │   └── inspect_sources.py  # per-source class inspection
-└── requirements.txt
+├── requirements.txt        # dashboard/API runtime dependencies
+├── requirements-training.txt # optional retraining dependencies
+└── requirements-deploy.txt # Linux deployment dependencies (gunicorn)
 ```
 
 ## Notes & limitations

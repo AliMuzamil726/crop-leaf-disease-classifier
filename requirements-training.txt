@@ -1,0 +1,9 @@
+# Training, evaluation, and dataset-download dependencies.
+# Install this instead of requirements.txt when retraining the model.
+-r requirements.txt
+datasets==2.21.0
+pyarrow==15.0.2
+huggingface_hub==2.5.0
+pandas==2.2.2
+scikit-learn==1.5.1
+scipy==1.14.1
