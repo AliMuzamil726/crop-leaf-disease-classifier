@@ -1,274 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CropGuard — Crop Leaf Disease Classifier</title>
-  <meta name="description" content="AI dashboard that identifies crop leaf diseases for maize, rice and wheat from a single leaf photo.">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Leaf Disease Classifier</title>
+<meta name="description" content="Leaf disease classification for maize, rice and wheat.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app">
-    <!-- ============ SIDEBAR ============ -->
-    <aside class="sidebar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 2.5 0 4 .5 4 .5S19.5 6 19 10c-.7 5.5-4 10-8 10Z"/><path d="M4 21c4-6 8-9.5 12-12"/></svg>
-        </span>
-        <div class="brand-text">
-          <strong>CropGuard</strong>
-          <span>Leaf disease AI</span>
-        </div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div class="brand">
+      <img src="logo.svg" alt="" width="36" height="36">
+      <div>
+        <div class="brand-title">Crop Leaf Disease Classifier</div>
+        <div class="brand-sub">Maize &middot; Rice &middot; Wheat</div>
       </div>
-
-      <nav class="tabs" aria-label="Main navigation" role="tablist">
-        <button type="button" class="tab active" data-tab="dashboard" role="tab" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
-          <span>Dashboard</span>
-        </button>
-        <button type="button" class="tab" data-tab="analyze" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
-          <span>Analyze Leaf</span>
-        </button>
-        <button type="button" class="tab" data-tab="classes" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>Classes</span>
-        </button>
-        <button type="button" class="tab" data-tab="history" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
-          <span>History</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-foot">
-        <div id="backend-status" class="status status-loading" role="status">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="backend-status-text">Checking backend…</span>
-        </div>
-        <p class="sidebar-note">MobileNetV2 · 224×224 input<br>Maize · Rice · Wheat</p>
-      </div>
-    </aside>
-
-    <!-- ============ MAIN ============ -->
-    <main class="main">
-      <!-- ===== DASHBOARD ===== -->
-      <section id="page-dashboard" class="page active" aria-label="Dashboard">
-        <header class="page-head">
-          <div>
-            <h1>Crop health dashboard</h1>
-            <p>Spot leaf disease early — upload a leaf photo and get an instant AI diagnosis.</p>
-          </div>
-          <button type="button" class="btn btn-primary" data-goto="analyze">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            Analyze a leaf
-          </button>
-        </header>
-
-        <div class="stat-grid">
-          <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-            <div><span class="stat-value" id="stat-classes">—</span><span class="stat-label">Disease classes</span><span class="stat-note">healthy + diseased</span></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 9C12 5 9 2.5 4.5 2.5c0 4.5 2.5 7.5 7.5 6.5Z"/><path d="M12 13c0-4 3-6.5 7.5-6.5 0 4.5-2.5 7.5-7.5 6.5Z"/></svg></span>
-            <div><span class="stat-value" id="stat-crops">—</span><span class="stat-label">Crops covered</span><span class="stat-note" id="stat-crops-note">maize, rice, wheat</span></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>
-            <div><span class="stat-value" id="stat-images">—</span><span class="stat-label">Dataset images</span><span class="stat-note" id="stat-images-note">training dataset</span></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
-            <div><span class="stat-value" id="stat-accuracy">—</span><span class="stat-label">Model accuracy</span><span class="stat-note" id="stat-accuracy-note">held-out lab test set</span></div>
-          </article>
-          <article class="stat-card">
-            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3v14c0 1.7-3.6 3-8 3s-8-1.3-8-3Z"/><path d="M4 5c0 1.7 3.6 3 8 3s8-1.3 8-3"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-            <div><span class="stat-value" id="stat-predictions">—</span><span class="stat-label">Predictions saved</span><span class="stat-note">local SQLite database</span></div>
-          </article>
-        </div>
-
-        <div class="dash-grid">
-          <article class="panel">
-            <div class="panel-head"><h2>Classes per crop</h2><span class="panel-sub" id="crop-panel-sub"></span></div>
-            <div id="crop-bars" class="crop-bars"><p class="muted">Loading…</p></div>
-            <div class="model-box">
-              <div><span class="model-label">Model</span><strong id="stat-model">—</strong></div>
-              <div><span class="model-label">Trained on</span><strong id="stat-trained">—</strong></div>
-              <div><span class="model-label">Input</span><strong>224 × 224</strong></div>
-            </div>
-          </article>
-
-          <article class="panel">
-            <div class="panel-head">
-              <h2>Recent predictions</h2>
-              <button type="button" class="link-btn" data-goto="history">View history</button>
-            </div>
-            <ul id="recent-list" class="recent-list">
-              <li class="empty-state">Loading recent predictions…</li>
-            </ul>
-          </article>
-        </div>
-
-        <article class="howto panel">
-          <h2>How it works</h2>
-          <ol class="steps">
-            <li><span class="step-num">1</span><div><strong>Photograph one leaf</strong><p>Clear, close-up photo of a single leaf in good light.</p></div></li>
-            <li><span class="step-num">2</span><div><strong>Upload &amp; analyze</strong><p>The MobileNetV2 model checks the leaf against every known class.</p></div></li>
-            <li><span class="step-num">3</span><div><strong>Get diagnosis</strong><p>Disease, confidence, severity and a practical recommendation.</p></div></li>
-          </ol>
-        </article>
-      </section>
-
-      <!-- ===== ANALYZE ===== -->
-      <section id="page-analyze" class="page" aria-label="Analyze Leaf" hidden>
-        <header class="page-head">
-          <div>
-            <h1>Analyze a leaf</h1>
-            <p>Upload a clear photo of a single leaf. The model predicts the crop, disease and confidence.</p>
-          </div>
-        </header>
-
-        <div class="analyze-grid">
-          <article class="panel">
-            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a leaf image">
-              <span class="dropzone-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-              </span>
-              <p class="dropzone-title">Drag &amp; drop a leaf image here</p>
-              <p class="muted">or click to browse · JPG, PNG, WebP</p>
-              <input type="file" id="file-input" accept="image/*" hidden aria-label="Choose a leaf image">
-            </div>
-
-            <figure id="preview-wrap" class="preview-wrap" hidden>
-              <img id="preview-img" alt="Preview of the leaf photo you selected">
-              <figcaption>
-                <span id="preview-name" class="preview-name"></span>
-                <button type="button" id="remove-image" class="btn btn-ghost btn-sm">Remove</button>
-              </figcaption>
-            </figure>
-
-            <div class="actions">
-              <button type="button" id="analyze-btn" class="btn btn-primary btn-lg" disabled>
-                <span id="analyze-btn-text">Analyze leaf</span>
-                <span id="analyze-spinner" class="spinner" hidden aria-hidden="true"></span>
-              </button>
-              <span id="analyze-loading" class="muted" role="status" hidden>Analyzing… a few seconds.</span>
-            </div>
-
-            <div id="analyze-error" class="alert alert-error" role="alert" hidden></div>
-
-            <ul class="tips">
-              <li>One leaf, filling most of the frame</li>
-              <li>Plain background, even daylight</li>
-              <li>Avoid blur, shadows and wet leaves</li>
-            </ul>
-          </article>
-
-          <article id="result-card" class="panel result-card" hidden aria-live="polite">
-            <div class="result-top">
-              <div>
-                <span id="result-badge" class="badge"></span>
-                <h2 id="result-disease" class="result-disease"></h2>
-                <p class="muted">Crop: <strong id="result-crop"></strong></p>
-              </div>
-              <div class="gauge" role="img" aria-label="Prediction confidence" id="result-gauge">
-                <svg viewBox="0 0 120 120" aria-hidden="true">
-                  <circle class="gauge-track" cx="60" cy="60" r="52"/>
-                  <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="52"/>
-                </svg>
-                <div class="gauge-text"><strong id="result-confidence">—</strong><span>confidence</span></div>
-              </div>
-            </div>
-
-            <h3 class="result-sub">Top 3 predictions</h3>
-            <div id="result-top3" class="top3"></div>
-
-            <div class="analysis-grid">
-              <div class="analysis-item"><span>Confidence level</span><strong id="result-level">—</strong></div>
-              <div class="analysis-item"><span>Severity</span><strong id="result-severity">—</strong></div>
-            </div>
-            <div class="recommendation">
-              <h3>Recommendation</h3>
-              <p id="result-recommendation"></p>
-            </div>
-          </article>
-
-          <article id="result-placeholder" class="panel result-placeholder">
-            <span class="placeholder-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 12-9 2.5 0 4 .5 4 .5S19.5 6 19 10c-.7 5.5-4 10-8 10Z"/><path d="M4 21c4-6 8-9.5 12-12"/></svg>
-            </span>
-            <h2>Your diagnosis will appear here</h2>
-            <p class="muted">Disease name, confidence score, top matches, severity and what to do next.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===== CLASSES ===== -->
-      <section id="page-classes" class="page" aria-label="Classes" hidden>
-        <header class="page-head">
-          <div>
-            <h1>Disease classes</h1>
-            <p>Every crop and disease combination the model knows.</p>
-          </div>
-        </header>
-
-        <article class="panel">
-          <div class="filters">
-            <label class="filter-field filter-search">
-              <span>Search</span>
-              <input type="search" id="class-search" placeholder="e.g. blight, rust, healthy…" autocomplete="off">
-            </label>
-            <label class="filter-field">
-              <span>Crop</span>
-              <select id="class-crop"><option value="all">All crops</option></select>
-            </label>
-            <label class="filter-field">
-              <span>Health</span>
-              <select id="class-health">
-                <option value="all">Healthy &amp; diseased</option>
-                <option value="healthy">Healthy only</option>
-                <option value="diseased">Diseased only</option>
-              </select>
-            </label>
-          </div>
-          <div id="classes-error" class="alert alert-error" role="alert" hidden></div>
-          <p id="classes-count" class="muted count-line" role="status"></p>
-          <div id="classes-list"></div>
-        </article>
-      </section>
-
-      <!-- ===== HISTORY ===== -->
-      <section id="page-history" class="page" aria-label="Prediction history" hidden>
-        <header class="page-head">
-          <div>
-            <h1>Prediction history</h1>
-            <p>Every analysis saved in the local database, newest first.</p>
-          </div>
-          <button type="button" class="btn btn-ghost" id="history-refresh">Refresh</button>
-        </header>
-
-        <article class="panel">
-          <div id="history-error" class="alert alert-error" role="alert" hidden></div>
-          <p id="history-count" class="muted count-line" role="status"></p>
-          <div class="table-wrap">
-            <table class="history-table">
-              <thead>
-                <tr><th scope="col">#</th><th scope="col">Disease</th><th scope="col">Crop</th><th scope="col">Status</th><th scope="col">Confidence</th><th scope="col">Image</th><th scope="col">Date</th></tr>
-              </thead>
-              <tbody id="history-body">
-                <tr><td colspan="7" class="empty-state">Loading history…</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-      </section>
-
-      <footer class="site-footer">
-        <p>Predictions are a guide only — the model was trained on lab-controlled leaf photos. Confirm with a local agriculture officer before treating a crop.</p>
-      </footer>
-    </main>
+    </div>
+    <div id="backend-status" class="backend-status" role="status">Checking server&hellip;</div>
   </div>
+  <nav class="wrap tabs" aria-label="Main">
+    <button type="button" class="tab active" data-tab="dashboard" aria-selected="true">Dashboard</button>
+    <button type="button" class="tab" data-tab="analyze" aria-selected="false">Analyze</button>
+    <button type="button" class="tab" data-tab="classes" aria-selected="false">Classes</button>
+    <button type="button" class="tab" data-tab="history" aria-selected="false">History</button>
+  </nav>
+</header>
 
-  <script src="app.js"></script>
+<main class="wrap">
+
+  <!-- Dashboard -->
+  <section id="page-dashboard" class="page active">
+    <h1>Dashboard</h1>
+
+    <div class="columns">
+      <div class="box">
+        <h2>Model summary</h2>
+        <table class="data-table summary-table">
+          <tbody>
+            <tr><th scope="row">Classes</th><td id="stat-classes">&mdash;</td></tr>
+            <tr><th scope="row">Crops</th><td id="stat-crops">&mdash;</td></tr>
+            <tr><th scope="row">Dataset images</th><td id="stat-images">&mdash;</td></tr>
+            <tr><th scope="row">Model</th><td id="stat-model">&mdash;</td></tr>
+            <tr><th scope="row">Test accuracy</th><td id="stat-accuracy">&mdash;</td></tr>
+            <tr><th scope="row">Trained on</th><td id="stat-trained">&mdash;</td></tr>
+            <tr><th scope="row">Input size</th><td>224 &times; 224</td></tr>
+            <tr><th scope="row">Predictions saved</th><td id="stat-predictions">&mdash;</td></tr>
+          </tbody>
+        </table>
+        <p class="note" id="stat-images-note"></p>
+      </div>
+
+      <div class="box">
+        <h2>Classes by crop</h2>
+        <table class="data-table">
+          <thead><tr><th scope="col">Crop</th><th scope="col" class="num">Classes</th></tr></thead>
+          <tbody id="crop-table-body">
+            <tr><td colspan="2" class="muted">Loading&hellip;</td></tr>
+          </tbody>
+        </table>
+        <p class="note">To check a leaf, open the <a href="#" data-goto="analyze">Analyze</a> tab and upload a photo.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Recent predictions</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Disease</th><th scope="col">Crop</th><th scope="col">Status</th><th scope="col" class="num">Confidence</th><th scope="col">Date</th></tr>
+          </thead>
+          <tbody id="recent-body">
+            <tr><td colspan="5" class="muted">Loading&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><a href="#" data-goto="history">View full history</a></p>
+    </div>
+  </section>
+
+  <!-- Analyze -->
+  <section id="page-analyze" class="page" hidden>
+    <h1>Analyze a leaf photo</h1>
+    <p class="intro">Upload a clear photo of a single leaf. The result shows the most likely disease and the confidence score.</p>
+
+    <div class="columns columns-analyze">
+      <div class="box">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a leaf image">
+          <p><strong>Drop a leaf image here</strong></p>
+          <p class="muted">or click to select a file (JPG, PNG)</p>
+          <input type="file" id="file-input" accept="image/*" hidden aria-label="Choose a leaf image">
+        </div>
+
+        <figure id="preview-wrap" class="preview" hidden>
+          <img id="preview-img" alt="Selected leaf photo">
+          <figcaption>
+            <span id="preview-name"></span>
+            <button type="button" id="remove-image" class="btn btn-plain btn-small">Remove</button>
+          </figcaption>
+        </figure>
+
+        <div class="actions">
+          <button type="button" id="analyze-btn" class="btn btn-primary" disabled>Analyze</button>
+          <span id="analyze-loading" class="muted" role="status" hidden>Analyzing, please wait&hellip;</span>
+        </div>
+        <div id="analyze-error" class="alert" role="alert" hidden></div>
+
+        <p class="note">For a better result: one leaf filling most of the frame, plain background, even daylight, no blur.</p>
+      </div>
+
+      <div class="box" id="result-box" aria-live="polite">
+        <h2>Result</h2>
+        <p class="muted" id="result-empty">No result yet. Upload a leaf photo and click Analyze.</p>
+        <div id="result-card" hidden>
+          <table class="data-table summary-table">
+            <tbody>
+              <tr><th scope="row">Disease</th><td><strong id="result-disease"></strong></td></tr>
+              <tr><th scope="row">Crop</th><td id="result-crop"></td></tr>
+              <tr><th scope="row">Status</th><td id="result-status"></td></tr>
+              <tr><th scope="row">Confidence</th><td id="result-confidence"></td></tr>
+              <tr><th scope="row">Confidence level</th><td id="result-level"></td></tr>
+              <tr><th scope="row">Severity</th><td id="result-severity"></td></tr>
+            </tbody>
+          </table>
+
+          <h3>Top 3 matches</h3>
+          <table class="data-table">
+            <thead><tr><th scope="col">Class</th><th scope="col">Crop</th><th scope="col" class="num">Confidence</th></tr></thead>
+            <tbody id="result-top3"></tbody>
+          </table>
+
+          <h3>Recommendation</h3>
+          <p id="result-recommendation"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section id="page-classes" class="page" hidden>
+    <h1>Classes</h1>
+    <p class="intro">All crop and disease classes the model was trained on.</p>
+
+    <div class="box">
+      <div class="filters">
+        <label>Search
+          <input type="search" id="class-search" placeholder="e.g. blight, rust, healthy" autocomplete="off">
+        </label>
+        <label>Crop
+          <select id="class-crop"><option value="all">All crops</option></select>
+        </label>
+        <label>Status
+          <select id="class-health">
+            <option value="all">Healthy and diseased</option>
+            <option value="healthy">Healthy only</option>
+            <option value="diseased">Diseased only</option>
+          </select>
+        </label>
+      </div>
+      <div id="classes-error" class="alert" role="alert" hidden></div>
+      <p class="muted" id="classes-count" role="status"></p>
+      <div id="classes-list"></div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="page-history" class="page" hidden>
+    <h1>History</h1>
+    <p class="intro">Predictions saved in the local database, newest first.</p>
+
+    <div class="box">
+      <div class="history-head">
+        <p class="muted" id="history-count" role="status"></p>
+        <button type="button" class="btn btn-plain btn-small" id="history-refresh">Refresh</button>
+      </div>
+      <div id="history-error" class="alert" role="alert" hidden></div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Disease</th><th scope="col">Crop</th><th scope="col">Status</th><th scope="col" class="num">Confidence</th><th scope="col">Image</th><th scope="col">Date</th></tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="7" class="muted">Loading&hellip;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Model: MobileNetV2, 224&times;224 input, trained on lab leaf photos (maize, rice, wheat). Results are an indication only &mdash; confirm with a local agriculture officer before treating a crop.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
