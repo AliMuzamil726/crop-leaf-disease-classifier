@@ -213,6 +213,7 @@ def stats():
             "name": "MobileNetV2",
             "input_size": 224,
             "trained_images": trained,
+            "test_accuracy": (DATASET_INFO.get("model") or {}).get("test_accuracy"),
             "loaded": MODEL is not None,
         },
         "database": {
