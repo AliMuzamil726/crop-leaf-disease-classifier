@@ -163,8 +163,9 @@ python ml/train.py --epochs 5
 
 See `DEPLOYMENT.md` — Railway, Render, Docker (`Dockerfile` +
 `Procfile`, gunicorn) or a plain VPS. The model file
-(`models/crop_disease_model.keras`) is not in git; it ships in the ZIP
-and must be in place before deploying, or `/api/predict` returns 503.
+(`models/crop_disease_model.keras`) is not in git; download it from the
+[v1.0 release](https://github.com/AliMuzamil726/crop-leaf-disease-classifier/releases/tag/v1.0)
+and place it in `models/` before deploying, or `/api/predict` returns 503.
 Check `/api/health` after deploy: `"model_loaded": true`.
 
 ## API
