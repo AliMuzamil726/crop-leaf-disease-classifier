@@ -3,7 +3,7 @@
 A complete working web app that detects crop leaf diseases from a photo:
 upload a leaf picture and the dashboard tells you the disease (or that the
 leaf is healthy) with a confidence score and a short analysis — in real time.
-Built for Pakistani agriculture: cotton, rice, wheat and maize.
+Built for Pakistani agriculture: maize, rice and wheat (12 classes). Cotton is not in the current production model.
 
 - **Backend:** Python + Flask (`backend/app.py`)
 - **Frontend:** plain JavaScript + HTML/CSS (`frontend/dist/`, no build step)
