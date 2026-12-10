@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # Syntax-only checks: installing TensorFlow here would make CI slow
+      # and does not prove model quality, so it is deliberately not done.
+      - name: Python syntax check
+        run: python -m compileall -q backend ml scripts
+      - name: Frontend JavaScript syntax check
+        run: node --check frontend/dist/app.js
+      - name: Required project files present
+        run: |
+          test -f backend/app.py
+          test -f frontend/dist/index.html
+          test -f requirements.txt
+          test -f README.md
