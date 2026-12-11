@@ -1,5 +1,26 @@
 # Crop Leaf Disease Classifier
 
+[![CI](https://github.com/AliMuzamil726/crop-leaf-disease-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/AliMuzamil726/crop-leaf-disease-classifier/actions/workflows/ci.yml)
+
+![Crop Leaf Disease Classifier dashboard](https://raw.githubusercontent.com/AliMuzamil726/portfolio/main/assets/crop-leaf.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Leaf photo upload] --> F[Plain JS dashboard<br/>frontend/dist]
+    F -->|REST| B[Flask backend<br/>backend/app.py]
+    B --> P[Image preprocessing]
+    P --> M[MobileNetV2 v3<br/>12 classes: maize, rice, wheat]
+    M --> R[Disease or healthy<br/>+ confidence + analysis]
+    R --> F
+    T[Training scripts<br/>ml/train_v3.py] -.-> M
+```
+
+The frontend never runs the model itself: every prediction comes from the
+Flask backend, so the served result always matches the production v3 model.
+Accuracy figures below are measured on the held-out test set, not estimated.
+
 A complete working web app that detects crop leaf diseases from a photo:
 upload a leaf picture and the dashboard tells you the disease (or that the
 leaf is healthy) with a confidence score and a short analysis — in real time.
